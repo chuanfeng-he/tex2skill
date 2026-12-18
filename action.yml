@@ -1,0 +1,69 @@
+name: "tex2skill — Compile LaTeX Papers to Agent Skills"
+description: "Compile LaTeX paper directories or .tar.gz e-prints into macro-expanded SKILL.md bundles for AI coding agents."
+author: "tex2skill contributors"
+
+branding:
+  icon: "book-open"
+  color: "blue"
+
+inputs:
+  source:
+    description: "Path to a .tex file, LaTeX directory, or .tar.gz archive (or 'demo')."
+    required: false
+    default: "."
+  output-dir:
+    description: "Destination directory for compiled SKILL.md bundle."
+    required: false
+    default: "dist-skill"
+  target:
+    description: "Target coding-agent preset: generic, codex, claude, or cursor."
+    required: false
+    default: "generic"
+  format:
+    description: "Output format: skill, markdown, or json."
+    required: false
+    default: "skill"
+  svg-card:
+    description: "Optional file path to write an SVG visual summary card."
+    required: false
+    default: ""
+
+outputs:
+  skill-dir:
+    description: "Directory containing the generated SKILL.md bundle."
+    value: ${{ steps.run-compile.outputs.skill_dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install tex2skill
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+
+    - name: Compile LaTeX source into SKILL.md bundle
+      id: run-compile
+      shell: bash
+      env:
+        INPUT_SOURCE: ${{ inputs.source }}
+        INPUT_OUT: ${{ inputs.output-dir }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_SVG: ${{ inputs.svg-card }}
+      run: |
+        ARGS=("compile")
+        if [ "$INPUT_SOURCE" = "demo" ]; then
+          ARGS+=("--demo")
+        else
+          ARGS+=("$INPUT_SOURCE")
+        fi
+        ARGS+=("-o" "$INPUT_OUT" "--target" "$INPUT_TARGET" "--format" "$INPUT_FORMAT")
+        if [ -n "$INPUT_SVG" ]; then
+          ARGS+=("--svg" "$INPUT_SVG")
+        fi
+        tex2skill "${ARGS[@]}"
+        echo "skill_dir=$INPUT_OUT" >> "$GITHUB_OUTPUT"

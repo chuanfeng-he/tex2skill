@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" role="img" aria-label="tex2skill Paper-to-Skill compiler showcase">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="50%" stop-color="#0c1426"/>
+      <stop offset="100%" stop-color="#09101d"/>
+    </linearGradient>
+    <linearGradient id="glassLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111a2e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a101f" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="glassRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b2e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#091322" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Dark-Glass Frame -->
+  <rect width="880" height="520" rx="18" fill="url(#bg)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Top Window Bar -->
+  <rect x="20" y="18" width="840" height="52" rx="12" fill="#0b1221" stroke="#1e293b"/>
+  <circle cx="44" cy="44" r="6" fill="#fb7185"/>
+  <circle cx="64" cy="44" r="6" fill="#fbbf24"/>
+  <circle cx="84" cy="44" r="6" fill="#34d399"/>
+  <text x="110" y="49" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">tex2skill compile paper.tar.gz --target claude</text>
+
+  <!-- Token Reduction Badge -->
+  <rect x="694" y="28" width="148" height="32" rx="16" fill="#064e3b" stroke="#10b981" stroke-width="1.4"/>
+  <text x="768" y="49" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">-79% tokens</text>
+
+  <!-- LEFT PANEL: Raw Author LaTeX + Tabular -->
+  <rect x="20" y="86" width="388" height="414" rx="14" fill="url(#glassLeft)" stroke="#263449" stroke-width="1.4"/>
+  <rect x="20" y="86" width="388" height="38" rx="14" fill="#131d33"/>
+  <text x="38" y="110" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">RAW LATEX SOURCE (.tex + .bib + macros)</text>
+  <text x="330" y="110" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">6,720 tok</text>
+
+  <!-- Code block 1: Opaque \newcommand macros -->
+  <rect x="34" y="138" width="360" height="162" rx="10" fill="#070c17" stroke="#1e293b"/>
+  <text x="46" y="160" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">% Opaque author macros break LLM codegen</text>
+  <text x="46" y="180" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\newcommand{\loss}{\mathcal{L}_{\text{FM}}}</text>
+  <text x="46" y="199" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\newcommand{\vfield}[2]{v_{\theta}(#1,#2)}</text>
+  <text x="46" y="218" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\newcommand{\jerk}[1]{\|\mathbf{D}_{3}#1\|_{F}^{2}}</text>
+  <text x="46" y="244" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\begin{equation}\label{eq:obj}</text>
+  <text x="46" y="263" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">  \loss = \|\vfield{A_\tau}{o_t} - u_t\|^2 + \lambda\jerk{\hat{A}}</text>
+  <text x="46" y="282" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\end{equation}</text>
+
+  <!-- Code block 2: Raw \begin{tabular} -->
+  <rect x="34" y="314" width="360" height="170" rx="10" fill="#070c17" stroke="#1e293b"/>
+  <text x="46" y="336" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">% Nested \input{sections/experiments.tex}</text>
+  <text x="46" y="356" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\begin{tabular}{lll} \toprule</text>
+  <text x="46" y="376" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">  \multicolumn{3}{c}{\textbf{FM-SJR Config}} \\</text>
+  <text x="46" y="396" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">  Param &amp; Key &amp; Value \\ \midrule</text>
+  <text x="46" y="416" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">  Horizon &amp; $H$ &amp; $16$ ($0.32$s) \\</text>
+  <text x="46" y="436" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">  ODE Steps &amp; $K$ &amp; $8$ (AB2) \\</text>
+  <text x="46" y="456" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">  Jerk Weight &amp; $\lambda$ &amp; $0.05$ \\ \bottomrule</text>
+  <text x="46" y="474" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">\end{tabular}</text>
+
+  <!-- CENTER COMPILER ARROW -->
+  <rect x="415" y="262" width="50" height="58" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M 427 291 L 451 291 M 444 283 L 453 291 L 444 299" stroke="url(#pipeGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="440" y="312" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700">AST</text>
+
+  <!-- RIGHT PANEL: Verified SKILL.md + Expanded Math + GFM Table -->
+  <rect x="472" y="86" width="388" height="414" rx="14" fill="url(#glassRight)" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="472" y="86" width="388" height="38" rx="14" fill="#0d2130"/>
+  <text x="490" y="110" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">VERIFIED AGENT SKILL BUNDLE (SKILL.md)</text>
+  <text x="782" y="110" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">1,410 tok</text>
+
+  <!-- Block 1: Expanded Canonical Math -->
+  <rect x="486" y="138" width="360" height="114" rx="10" fill="#07101c" stroke="#1e3a5f"/>
+  <text x="498" y="159" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">1. CANONICAL KATEX (MACROS EXPANDED, ZERO OCR)</text>
+  <text x="498" y="182" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">$$\mathcal{L}_{\text{FM}} = \|v_{\theta}(A_\tau, o_t) - u_t\|^2</text>
+  <text x="498" y="201" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">   + \lambda \|\mathbf{D}_{3}\hat{A}\|_{F}^{2}$$   [Eq. (1), eq:obj]</text>
+  <text x="498" y="226" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">✓ \eqref{eq:obj} resolved  ✓ 9 macros deterministically inlined</text>
+
+  <!-- Block 2: Clean GFM Hyperparameter Table -->
+  <rect x="486" y="264" width="360" height="116" rx="10" fill="#07101c" stroke="#1e293b"/>
+  <text x="498" y="284" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">2. GFM HYPERPARAMETER TABLE</text>
+  <text x="498" y="305" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">| Param       | Key       | Verified Value  |</text>
+  <text x="498" y="322" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">| Horizon     | $H$       | 16 (0.32s)      |</text>
+  <text x="498" y="339" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">| ODE Steps   | $K$       | 8 (AB2 solver)  |</text>
+  <text x="498" y="356" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">| Jerk Weight | $\lambda$ | 0.05 (stencil)  |</text>
+
+  <!-- Block 3: Progressive-Disclosure Codex / Claude / Cursor Bundle -->
+  <rect x="486" y="392" width="360" height="92" rx="10" fill="#07101c" stroke="#1e293b"/>
+  <text x="498" y="412" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">3. PROGRESSIVE-DISCLOSURE BUNDLE + MCP + STUDIO</text>
+  <text x="498" y="432" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">.claude/skills/flow-matched-action-chunking/</text>
+  <text x="498" y="450" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">├── SKILL.md  (YAML frontmatter + checklist)</text>
+  <text x="498" y="468" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">└── references/{equations,algorithms,tables_and_citations}.md</text>
+</svg>
