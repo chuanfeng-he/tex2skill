@@ -1,4 +1,6 @@
 # tex2skill（简体中文文档）
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-chuanfeng-he-tex2skill-083ea732/badge.svg)](https://www.tensorblock.co/mcp/servers/github-chuanfeng-he-tex2skill-083ea732)
+
 
 <p align="left">
   <img src="assets/badge.svg" alt="tex2skill verified SKILL.md badge" />
